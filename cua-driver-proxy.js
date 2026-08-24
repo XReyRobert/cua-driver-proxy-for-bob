@@ -4,7 +4,7 @@
  * cua-driver-proxy.js
  *
  * A lightweight MCP stdio proxy that sanitizes CuaDriver's tool schemas to comply
- * with Google Cloud Vertex AI / Gemini strict function-calling validation rules.
+ * with advanced language models that enforce strict JSON Schema validation.
  *
  * See README.md for the full explanation of why this proxy is necessary.
  */
@@ -36,7 +36,7 @@ const CUA_DRIVER = resolveBinary();
 /**
  * Flatten the `target` parameter used by click, drag, scroll, type_text, etc.
  * The original schema uses a oneOf/anyOf composition without a top-level type,
- * which Vertex AI rejects. Replace it with a plain, fully-typed object schema.
+ * which strict parsers reject. Replace it with a plain, fully-typed object schema.
  */
 const FIXED_TARGET_SCHEMA = {
   type: 'object',
@@ -64,15 +64,39 @@ const FIXED_TARGET_SCHEMA = {
 };
 
 /**
- * Sanitize a single tool's inputSchema so it passes Vertex AI validation:
+ * Intelligent JSON Schema type inferencing for untyped properties.
+ * Instead of blindly defaulting to "string", it checks structure clues:
+ *  - properties / additionalProperties / patternProperties -> "object"
+ *  - items -> "array"
+ *  - minimum / maximum / multipleOf -> "integer"
+ *  - otherwise -> "string"
+ */
+function inferType(schema) {
+  if (!schema || typeof schema !== 'object') return 'string';
+  if (schema.type) return schema.type;
+
+  if (schema.properties || schema.additionalProperties !== undefined || schema.patternProperties) {
+    return 'object';
+  }
+  if (schema.items) {
+    return 'array';
+  }
+  if (schema.minimum !== undefined || schema.maximum !== undefined || schema.multipleOf !== undefined) {
+    return 'integer';
+  }
+  return 'string';
+}
+
+/**
+ * Sanitize a single tool's inputSchema so it passes strict validation:
  *
  *  1. Remove top-level anyOf / oneOf / allOf from the root of inputSchema.
- *     Vertex AI requires the parameters object to be a simple {"type":"object"}.
+ *     Advanced validation engines require root parameters to be a simple {"type":"object"}.
  *
  *  2. Replace the `target` parameter with a clean, flat object schema.
  *
- *  3. Ensure every property has an explicit "type" field (Vertex AI rejects
- *     untyped properties). Falls back to "string" when the type is unknown.
+ *  3. Ensure every property has an explicit "type" field (strict parsers reject
+ *     untyped properties). Uses the `inferType` function to detect the best type.
  */
 function sanitizeTool(tool) {
   if (!tool.inputSchema) return tool;
@@ -97,10 +121,10 @@ function sanitizeTool(tool) {
       changed = true;
     }
 
-    // Rule 3: ensure every property has an explicit "type"
+    // Rule 3: ensure every property has an explicit "type" (with intelligent inference)
     for (const [name, schema] of Object.entries(properties)) {
       if (schema && typeof schema === 'object' && !schema.type) {
-        properties[name] = { ...schema, type: 'string' };
+        properties[name] = { ...schema, type: inferType(schema) };
         changed = true;
       }
     }
