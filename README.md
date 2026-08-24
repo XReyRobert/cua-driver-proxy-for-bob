@@ -4,7 +4,7 @@ A high-performance Node.js Model Context Protocol (MCP) proxy designed to make t
 
 > **Note:** This proxy, alongside its automated schema restructuring rules, was authored, tested, and integrated by **IBM Bob** itself to dynamically fix backend validation errors.
 
-> **Disclaimer:** This project is not affiliated with, sponsored by, or endorsed in any way by IBM.
+> **Disclaimer:** This code is not affiliated with, sponsored by, or endorsed in any way by IBM.
 
 ## Why This Proxy is Necessary
 
