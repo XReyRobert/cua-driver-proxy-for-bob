@@ -1,16 +1,16 @@
 # CuaDriver Schema-Compliance Proxy for IBM Bob
 
-A high-performance Node.js Model Context Protocol (MCP) proxy designed to make the [CuaDriver](https://cua.ai/) computer-use automation engine completely compatible with **IBM Bob** when routed to Google Cloud's **Vertex AI / Gemini** models.
+A high-performance Node.js Model Context Protocol (MCP) proxy designed to make the [CuaDriver](https://cua.ai/) computer-use automation engine completely compatible with **IBM Bob** when routed to advanced language models that enforce strict JSON Schema validation.
 
 ## Why This Proxy is Necessary
 
-IBM Bob uses intelligent model routing, meaning your session model can vary automatically depending on the task complexity and context. However, when Bob routes your session to a **Vertex AI / Gemini** model, Google Cloud's backend enforces extremely strict schema-validation rules on all registered MCP tools.
+IBM Bob uses intelligent model routing, meaning your session model can vary automatically depending on the task complexity and context. Certain advanced model backends enforce extremely strict JSON Schema validation rules on all registered MCP tools to guarantee reliable function calling.
 
-Standard implementations of CuaDriver fail this strict validation and trigger `MCP error -32000` due to three specific schema patterns:
+Standard implementations of CuaDriver fail this strict validation and trigger `MCP error -32000` due to three specific non-compliant schema patterns:
 
-1. **Untyped Parameter Properties**: Vertex AI requires that *every* parameter in a tool's `properties` declaration must have an explicit `"type"` field. CuaDriver's `set_config` tool declares its `value` parameter without a type.
-2. **Untyped Nested Compositions**: The `target` parameter (used in tools like `click`, `drag`, `scroll`, `type_text`, etc.) is declared using a complex `anyOf` and `oneOf` structure without a top-level `"type": "object"`, which Vertex AI's parser rejects.
-3. **Top-Level Composition Wrappers**: The `browser_prepare` tool declares an `anyOf` constraint block directly at the root level of its `inputSchema` parameters. Vertex AI rejects this, expecting a simple flat `"type": "object"` structure.
+1. **Untyped Parameter Properties**: The schema validation engine requires that *every* parameter in a tool's `properties` declaration must have an explicit `"type"` field. CuaDriver's `set_config` tool declares its `value` parameter without a type.
+2. **Untyped Nested Compositions**: The `target` parameter (used in tools like `click`, `drag`, `scroll`, `type_text`, etc.) is declared using a complex `anyOf` and `oneOf` structure without a top-level `"type": "object"`, which strict parsers reject.
+3. **Top-Level Composition Wrappers**: The `browser_prepare` tool declares an `anyOf` constraint block directly at the root level of its `inputSchema` parameters. The validation engine rejects this, expecting a simple flat `"type": "object"` structure at the root of the parameter schema.
 
 This proxy acts as a lightweight middleware that intercepts CuaDriver's tool lists and dynamically sanitizes the JSON schemas on the fly before passing them to the agent client.
 
@@ -47,7 +47,7 @@ Update your global Bob MCP configuration file at `~/.bob/settings/mcp.json` to p
 }
 ```
 
-Once saved, Bob will immediately hot-reload the configuration and load all CuaDriver tools with perfect, fully-typed, Vertex-compliant schemas!
+Once saved, Bob will immediately hot-reload the configuration and load all CuaDriver tools with perfect, fully-typed, completely compliant schemas!
 
 ## License
 
