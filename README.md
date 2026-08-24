@@ -4,6 +4,8 @@ A high-performance Node.js Model Context Protocol (MCP) proxy designed to make t
 
 > **Note:** This proxy, alongside its automated schema restructuring rules, was authored, tested, and integrated by **IBM Bob** itself to dynamically fix backend validation errors.
 
+> **Disclaimer:** This project is personal work and is not affiliated with, sponsored by, or endorsed in any way by IBM.
+
 ## Why This Proxy is Necessary
 
 IBM Bob uses intelligent model routing, meaning your session model can vary automatically depending on the task complexity and context. Certain advanced model backends enforce extremely strict JSON Schema validation rules on all registered MCP tools to guarantee reliable function calling.
