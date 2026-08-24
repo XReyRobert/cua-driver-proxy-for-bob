@@ -1,6 +1,6 @@
 # CuaDriver Schema-Compliance Proxy for IBM Bob
 
-A high-performance Node.js Model Context Protocol (MCP) proxy designed to make the [CuaDriver](https://cua.ai/) computer-use automation engine completely compatible with **IBM Bob** when routed to advanced language models that enforce strict JSON Schema validation.
+A high-performance Node.js Model Context Protocol (MCP) proxy designed to make the [CuaDriver](https://github.com/trycua/cua) computer-use automation engine completely compatible with **IBM Bob** when routed to advanced language models that enforce strict JSON Schema validation.
 
 > **Note:** This proxy, alongside its automated schema restructuring rules, was authored, tested, and integrated by **IBM Bob** itself to dynamically fix backend validation errors.
 
