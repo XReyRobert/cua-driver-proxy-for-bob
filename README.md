@@ -10,7 +10,8 @@ A high-performance Node.js Model Context Protocol (MCP) proxy designed to make t
 
 ## 🚀 Quick Setup & Installation
 
-Looking for a quick installation guide? Check out the **[How-To Install CuaDriver Guide (INSTALL.md)](INSTALL.md)** to see how you can set everything up automatically in one click by simply instructing Bob!
+- **For Humans**: Check out the **[User Installation Guide (INSTALL.md)](INSTALL.md)** to see how you can configure everything manually or set it up in one click by instructing Bob!
+- **For AI Agents (like Bob)**: Check out the **[Agent Deployment Guide (AGENTS.md)](AGENTS.md)** for step-by-step instructions on how to safely install, configure, and verify this proxy on a user's machine.
 
 ---
 
