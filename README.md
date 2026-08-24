@@ -6,6 +6,14 @@ A high-performance Node.js Model Context Protocol (MCP) proxy designed to make t
 
 > **Disclaimer:** This code is not affiliated with, sponsored by, or endorsed in any way by IBM.
 
+---
+
+## 🚀 Quick Setup & Installation
+
+Looking for a quick installation guide? Check out the **[How-To Install CuaDriver Guide (INSTALL.md)](INSTALL.md)** to see how you can set everything up automatically in one click by simply instructing Bob!
+
+---
+
 ## Why This Proxy is Necessary
 
 IBM Bob uses intelligent model routing, meaning your session model can vary automatically depending on the task complexity and context. Certain advanced model backends enforce extremely strict JSON Schema validation rules on all registered MCP tools to guarantee reliable function calling.
