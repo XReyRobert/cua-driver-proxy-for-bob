@@ -1,0 +1,23 @@
+{
+  "name": "cua-driver-proxy-for-bob",
+  "version": "1.0.0",
+  "description": "MCP Schema-compliance proxy designed to make the CuaDriver engine fully compatible with IBM Bob & Vertex AI function-calling.",
+  "main": "cua-driver-proxy.js",
+  "bin": {
+    "cua-driver-proxy": "./cua-driver-proxy.js"
+  },
+  "scripts": {
+    "start": "node cua-driver-proxy.js"
+  },
+  "keywords": [
+    "mcp",
+    "cua-driver",
+    "vertex-ai",
+    "gemini",
+    "json-schema",
+    "proxy",
+    "bob"
+  ],
+  "author": "",
+  "license": "MIT"
+}
