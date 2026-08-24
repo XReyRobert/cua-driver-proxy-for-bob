@@ -53,6 +53,16 @@ Update your global Bob MCP configuration file at `~/.bob/settings/mcp.json` to p
 
 Once saved, Bob will immediately hot-reload the configuration and load all CuaDriver tools with perfect, fully-typed, completely compliant schemas!
 
+## Running Tests
+
+An automated test suite (`test.js`) is included to verify JSON-RPC handshake initialization, test strict schema sanitization rules on all 50+ tools, and perform a live read-only tool execution through the active daemon.
+
+To run the tests:
+
+```bash
+npm test
+```
+
 ## License
 
 This project is open-source and available under the MIT License.

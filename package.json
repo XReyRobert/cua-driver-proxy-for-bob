@@ -7,13 +7,12 @@
     "cua-driver-proxy": "./cua-driver-proxy.js"
   },
   "scripts": {
-    "start": "node cua-driver-proxy.js"
+    "start": "node cua-driver-proxy.js",
+    "test": "node test.js"
   },
   "keywords": [
     "mcp",
     "cua-driver",
-    "vertex-ai",
-    "gemini",
     "json-schema",
     "proxy",
     "bob"
