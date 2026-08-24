@@ -1,10 +1,12 @@
-# CuaDriver Schema-Compliance Proxy for IBM Bob & Vertex AI
+# CuaDriver Schema-Compliance Proxy for IBM Bob
 
-A high-performance Node.js Model Context Protocol (MCP) proxy designed to make the [CuaDriver](https://cua.ai/) computer-use automation engine completely compatible with **IBM Bob**, **Gemini**, and **Google Cloud Vertex AI** function calling.
+A high-performance Node.js Model Context Protocol (MCP) proxy designed to make the [CuaDriver](https://cua.ai/) computer-use automation engine completely compatible with **IBM Bob** when routed to Google Cloud's **Vertex AI / Gemini** models.
 
 ## Why This Proxy is Necessary
 
-Google Cloud's **Vertex AI / Gemini** platform enforces extremely strict validation rules when registering input parameter schemas for agent tools. Standard implementations of CuaDriver fail validation and trigger `MCP error -32000` due to three specific schema patterns:
+IBM Bob uses intelligent model routing, meaning your session model can vary automatically depending on the task complexity and context. However, when Bob routes your session to a **Vertex AI / Gemini** model, Google Cloud's backend enforces extremely strict schema-validation rules on all registered MCP tools.
+
+Standard implementations of CuaDriver fail this strict validation and trigger `MCP error -32000` due to three specific schema patterns:
 
 1. **Untyped Parameter Properties**: Vertex AI requires that *every* parameter in a tool's `properties` declaration must have an explicit `"type"` field. CuaDriver's `set_config` tool declares its `value` parameter without a type.
 2. **Untyped Nested Compositions**: The `target` parameter (used in tools like `click`, `drag`, `scroll`, `type_text`, etc.) is declared using a complex `anyOf` and `oneOf` structure without a top-level `"type": "object"`, which Vertex AI's parser rejects.
