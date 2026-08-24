@@ -41,13 +41,12 @@ To allow CuaDriver to capture the screen and control the cursor, run:
 *Note: This launches the native CuaDriver.app to guide you through the macOS system settings prompts.*
 
 ### Step 3: Install the Schema Compliance Proxy
-Download/copy the `cua-driver-proxy.js` script from this repository and save it to your local binary folder:
+Download and install the `cua-driver-proxy.js` script directly into your local binary folder using `curl`:
 ```bash
-# Clone the repository
-git clone https://github.com/XReyRobert/cua-driver-proxy-for-bob.git /tmp/cua-proxy
+# Download the proxy script
+curl -fsSL https://raw.githubusercontent.com/XReyRobert/cua-driver-proxy-for-bob/master/cua-driver-proxy.js -o ~/.local/bin/cua-driver-proxy.js
 
-# Install the proxy script into your local bin path
-cp /tmp/cua-proxy/cua-driver-proxy.js ~/.local/bin/cua-driver-proxy.js
+# Make it executable
 chmod +x ~/.local/bin/cua-driver-proxy.js
 ```
 
@@ -66,9 +65,13 @@ Edit your global Bob MCP configuration file at `~/.bob/settings/mcp.json`:
 ```
 *(Remember to replace `YOUR_USER_NAME` with your actual macOS username!)*
 
-### Step 5: Test the Setup
-To verify that everything is configured and operating correctly, run:
+### Step 5: Verify the Setup
+Verify that CuaDriver is running and that the proxy script executes without issues:
 ```bash
-cd /tmp/cua-proxy && npm test
+# Check CuaDriver daemon status
+~/.local/bin/cua-driver status
+
+# Verify the proxy script executes
+~/.local/bin/cua-driver-proxy.js --version
 ```
-Once the tests pass, start a new Bob session, and you are ready to automate your desktop!
+Start a new Bob session, and you are ready to automate your desktop!

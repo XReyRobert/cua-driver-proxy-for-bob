@@ -56,12 +56,15 @@ Merge the proxy server configuration into the agent's global settings:
 4. Write the merged JSON content back to the settings file.
 
 ### Step 5: Verify the Deployment
-Validate that the proxy is executing successfully and that its schema sanitization is operating correctly:
-1. Run the test suite:
+Validate that the proxy is executing successfully:
+1. Check that the CuaDriver daemon is running:
    ```bash
-   npm test
+   cua-driver status
    ```
-2. Check that the output confirms successful JSON-RPC initialization, 100% compliant schemas for all 50+ tools, and a successful live screen size read call.
+2. Verify that the proxy script executes and resolves its internal paths:
+   ```bash
+   cua-driver-proxy.js --version
+   ```
 
 ---
 
@@ -71,4 +74,4 @@ Before completing your task, verify the following:
 - [ ] `cua-driver-proxy.js` is placed, has a valid `#!/usr/bin/env node` shebang, and is executable (`chmod +x`).
 - [ ] Global `mcp.json` points to the proxy script with absolute paths and `"disabled": false`.
 - [ ] No existing MCP configurations for other servers were lost during the merge.
-- [ ] `npm test` passes successfully.
+- [ ] The proxy script executes successfully when run directly from the command line.
